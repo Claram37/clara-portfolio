@@ -273,6 +273,34 @@ export interface ResumeCaseStudy extends PageIntro {
   next: NextUp;
 }
 
+// The Telehealth page: numbered chapters beside a contents list that follows you down the page
+export interface TelehealthRows {
+  label?: string; // over the rows
+  items: { name: string; text: string }[];
+}
+
+export interface TelehealthColumns {
+  label?: string; // over the columns
+  items: { title: string; text: string; note?: string }[];
+}
+
+export interface TelehealthChapter {
+  id: string; // its anchor, for the contents
+  label: string; // its name in the contents
+  icon: LucideIcon;
+  title: string;
+  before?: string; // a label on its own rule above it, for the chapters it starts
+  body?: string[];
+  quote?: string;
+  content?: ReactNode; // its screens
+  rows?: TelehealthRows;
+  columns?: TelehealthColumns;
+}
+
+export interface TelehealthCaseStudy extends CaseStudyIntro {
+  chapters: TelehealthChapter[];
+}
+
 // The gallery: Dproz's social posts, each a deck of cards on a table
 export interface GallerySlide extends Shot {
   card: string; // 640px wide, for the deck and the dealt cards
