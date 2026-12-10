@@ -4,8 +4,11 @@ import Zoom from "@/components/mockups/Zoom";
 import callSoonPhone from "@/assets/telehealth/home-call-in-5-minutes-phone.png";
 import incomingCallPhone from "@/assets/telehealth/incoming-video-call-phone.png";
 import doctorCardZoom from "@/assets/telehealth/doctor-card-zoom.png";
-import fitCheck from "./fitCheck";
+import safariSpirits from "./safariSpirits";
 import type { Project } from "./types";
+
+const callSoonAlt =
+  "Grace's home five minutes before her appointment: Dr. Jennifer Carter, cardiologist, will call this phone at 10:30 AM, so she just answers it like any other call";
 
 const telehealth: Project = {
   name: "Telehealth",
@@ -26,7 +29,7 @@ const telehealth: Project = {
     <>
       <Phone
         src={callSoonPhone}
-        alt="Grace's home five minutes before her appointment: Dr. Jennifer Carter, cardiologist, will call this phone at 10:30 AM, so she just answers it like any other call"
+        alt={callSoonAlt}
         shadow="shadow-telehealth"
         className="absolute top-[10%] left-[6.41%] w-[25.64%]"
       />
@@ -44,7 +47,15 @@ const telehealth: Project = {
       />
     </>
   ),
-  next: fitCheck,
+  peek: (
+    <Phone
+      src={callSoonPhone}
+      alt={callSoonAlt}
+      shadow="shadow-telehealth"
+      className="absolute top-[8%] left-[31.67%] w-[63.33%]"
+    />
+  ),
+  next: safariSpirits,
 };
 
 export default telehealth;
