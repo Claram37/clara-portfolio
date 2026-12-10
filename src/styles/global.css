@@ -35,7 +35,7 @@
 
   /*
     Project tabs ("Site/Feature Tab"): the tab background and inactive label, then the icon tiles
-    and tint fills. Dproz is blue, Fitcheck purple, ShopXray green; orange is spare
+    and tint fills. Dproz is blue, Fitcheck purple, ShopXray green, Telehealth teal; orange is spare
   */
   --color-tab: #f0efec;
   --color-tab-inactive: #5c5d62;
@@ -45,6 +45,8 @@
   --color-tab-purple-tint: #e0d7ee;
   --color-tab-green: #7f9873;
   --color-tab-green-tint: #d7e0d0;
+  --color-tab-teal: #5f9a97;
+  --color-tab-teal-tint: #d5e6e4;
   --color-tab-orange: #d98a5e;
   --color-tab-orange-tint: #f1d8c8;
 
@@ -109,6 +111,12 @@
   --shadow-visit-card: 0 12px 28px #1a1a1a22;
   --shadow-modal: 0 24px 64px #1a1a1a1c;
   --tracking-eyebrow: 1.4px;
+
+  /* Project 04 · Telehealth: the app's own teal, for its stage, links and accents, then its stage's glow and label */
+  --color-telehealth: #0f6e6e;
+  --color-telehealth-glow: #3f9e96aa;
+  --color-telehealth-label: #c8e6e3;
+  --shadow-telehealth: 0 30px 70px #032b2b66;
 
   /*
     Safari Spirits (portfolio-pages.pen → Safari Spirits Idea 01 · The Itinerary, with Idea 05's story): the off-white

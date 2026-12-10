@@ -6,6 +6,7 @@ export default [
   route("work/dproz", "routes/dproz.tsx"),
   route("work/shopxray", "routes/shopxray.tsx"),
   route("work/fitcheck", "routes/fitcheck.tsx"),
+  route("work/telehealth", "routes/telehealth.tsx"),
   route("work/hiring-tracker", "routes/hiring-tracker.tsx"),
   route("work/safari-spirits", "routes/safari-spirits.tsx"),
   route("work/resume-feedback", "routes/resume-feedback.tsx"),
