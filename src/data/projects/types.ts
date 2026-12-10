@@ -301,6 +301,24 @@ export interface TelehealthCaseStudy extends CaseStudyIntro {
   chapters: TelehealthChapter[];
 }
 
+export interface Patient {
+  name: string; // with their age
+  tag: string;
+  card: string; // its colour
+  about: string;
+  text: string;
+  goal: string;
+}
+
+// An early direction, and what became of it
+export interface Direction {
+  title: string;
+  verdict: string;
+  kept: boolean; // a teal chip, or grey
+  text: string;
+  screens: Shot[];
+}
+
 // The gallery: Dproz's social posts, each a deck of cards on a table
 export interface GallerySlide extends Shot {
   card: string; // 640px wide, for the deck and the dealt cards

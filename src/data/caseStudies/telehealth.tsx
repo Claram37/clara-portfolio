@@ -15,7 +15,17 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
+import concernsScreen from "@/assets/telehealth/explorations/concept-a-whats-troubling-you.png";
+import whoCanHelpScreen from "@/assets/telehealth/explorations/concept-a-who-can-help.png";
+import tapAndSpeakScreen from "@/assets/telehealth/explorations/concept-b-tap-and-speak.png";
+import listeningScreen from "@/assets/telehealth/explorations/concept-b-listening.png";
+import stepOneScreen from "@/assets/telehealth/explorations/concept-c-step-1.png";
+import stepTwoScreen from "@/assets/telehealth/explorations/concept-c-step-2.png";
+import joinNowScreen from "@/assets/telehealth/explorations/concept-d-join-now.png";
+import checkDevicesScreen from "@/assets/telehealth/explorations/wire-4b-check-before-joining.png";
+import Directions from "@/components/telehealth/Directions";
 import Links from "@/components/telehealth/Links";
+import Patients from "@/components/telehealth/Patients";
 import telehealth from "@/data/projects/telehealth";
 import type { TelehealthCaseStudy } from "@/data/projects/types";
 
@@ -201,8 +211,32 @@ const telehealthCaseStudy: TelehealthCaseStudy = {
       icon: Users,
       title: "One new to telehealth, one coming back",
       body: [
-        "I designed for two people. Grace has never had a virtual consultation, and David has seen a doctor on the service before. Both use their phones every day and manage their own healthcare, with family to help now and then.",
+        "Both are independent, use their phones every day and may sometimes ask family for help. What sets them apart is whether they've used the service before.",
       ],
+      content: (
+        <Patients
+          patients={[
+            {
+              name: "Grace, 68",
+              tag: "First visit",
+              card: "bg-telehealth-tint",
+              about:
+                "Retired teacher in Nairobi. Uses WhatsApp, calls and the internet on her Android phone.",
+              text: "She has never had a virtual consultation and usually visits a clinic. She needs to know she's chosen a genuine doctor and booked the right appointment.",
+              goal: "Complete her first consultation on her own, confident in her doctor and the instructions she gets.",
+            },
+            {
+              name: "David, 72",
+              tag: "Returning",
+              card: "bg-surface",
+              about:
+                "Retired accountant. Makes calls, uses WhatsApp and joins video calls on his Android phone.",
+              text: "He has already seen a general practitioner on the service, and prefers booking with a doctor he knows, without searching again.",
+              goal: "Rebook a familiar doctor quickly, and manage his follow-ups without unnecessary steps.",
+            },
+          ]}
+        />
+      ),
     },
     {
       id: "directions",
@@ -212,6 +246,76 @@ const telehealthCaseStudy: TelehealthCaseStudy = {
       body: [
         "Before the high-fidelity designs, I explored different ways to find a doctor, book and join the consultation.",
       ],
+      content: (
+        <Directions
+          directions={[
+            {
+              title: "Pick what's troubling you",
+              verdict: "Partly kept",
+              kept: true,
+              text: "Patients picked what was troubling them, and we recommended a doctor with free times. It lives on in the specialisations and the helper, where patients choose a kind of doctor rather than a symptom.",
+              screens: [
+                {
+                  src: concernsScreen,
+                  alt: "An early home screen asking What is troubling you?, with tiles for joints and back, heart and blood pressure, sugar levels, breathing and chest, stomach and digestion, eyes and ears, and I'm not sure.",
+                },
+                {
+                  src: whoCanHelpScreen,
+                  alt: "Who can help with joints and back?, recommending a General Doctor (GP), with an orthopaedic doctor as the other option.",
+                },
+              ],
+            },
+            {
+              title: "Speak your symptoms",
+              verdict: "Dropped",
+              kept: false,
+              text: "Patients described their symptoms aloud, and we recommended a doctor. Speech-recognition errors and hearing difficulties made voice too risky as the only input.",
+              screens: [
+                {
+                  src: tapAndSpeakScreen,
+                  alt: "What is troubling you?, with a large microphone button to tap and speak in English or Kiswahili, and Type it instead.",
+                },
+                {
+                  src: listeningScreen,
+                  alt: "Listening, with the words heard so far: My knee has been hurting for three weeks. It is worse when I climb the stairs.",
+                },
+              ],
+            },
+            {
+              title: "Answer step by step",
+              verdict: "Kept as an option",
+              kept: true,
+              text: "Patients answered questions one at a time, then saw doctors with free times. It became the booking helper, an optional guide rather than the main flow, which would slow down patients who already know what they want.",
+              screens: [
+                {
+                  src: stepOneScreen,
+                  alt: "Step 1 of 5, What do you need help with?: a new health problem, a problem I already have, or a check-up or medicine review.",
+                },
+                {
+                  src: stepTwoScreen,
+                  alt: "Step 2 of 5, What kind of doctor do you need?: a General Doctor (GP) or a specialist.",
+                },
+              ],
+            },
+            {
+              title: "Join the call yourself",
+              verdict: "Replaced",
+              kept: false,
+              text: "Patients joined the call at the appointment time, after testing their camera and sound. Testing devices and joining on time added the complexity I was trying to remove, so now the doctor calls.",
+              screens: [
+                {
+                  src: joinNowScreen,
+                  alt: "A home screen with the appointment starting and a Join video call button, and a note that the doctor will phone if the video doesn't work.",
+                },
+                {
+                  src: checkDevicesScreen,
+                  alt: "A wireframe of Get ready: a camera preview, a camera check, a microphone check and Join now.",
+                },
+              ],
+            },
+          ]}
+        />
+      ),
     },
     {
       id: "homepages",
