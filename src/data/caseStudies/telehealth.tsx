@@ -12,7 +12,6 @@ import {
   PhoneIncoming,
   PhoneMissed,
   Route,
-  Sparkles,
   Users,
 } from "lucide-react";
 import concernsScreen from "@/assets/telehealth/explorations/concept-a-whats-troubling-you.png";
@@ -763,35 +762,6 @@ const telehealthCaseStudy: TelehealthCaseStudy = {
           {
             name: "Choosing a specialist",
             text: "Even with plain-language labels and the guide, some patients won't know which doctor they need. The guide must also stay within its limits and never make clinical decisions.",
-          },
-        ],
-      },
-    },
-    {
-      id: "ai",
-      label: "Use of AI",
-      icon: Sparkles,
-      title: "How I used AI",
-      body: [
-        "I used Claude and ChatGPT to explore ideas and research, and Claude to build the interactive prototype from my Figma designs.",
-      ],
-      rows: {
-        items: [
-          {
-            name: "Research",
-            text: "Getting to useful studies, accessibility guidelines and comparable telehealth platforms quickly.",
-          },
-          {
-            name: "Exploring",
-            text: "Trying an idea for a screen took little time, so I could compare several options side by side and see what wouldn't work before choosing one.",
-          },
-          {
-            name: "Prototype",
-            text: "Claude built the interactive prototype from my Figma designs and the interactions I described. Going through the whole journey with realistic timing showed whether every edge case returns to the main flow.",
-          },
-          {
-            name: "What stayed mine",
-            text: "Every design decision. I designed all the screens, components, variations and edge cases in Figma, and made the UX decisions myself.",
           },
         ],
       },
