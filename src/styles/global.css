@@ -114,13 +114,15 @@
 
   /*
     Project 04 · Telehealth: the app's own teal, for its stage, links and accents, then its stage's glow and label,
-    and the light teal of Grace's card and the directions it kept
+    the light teal of Grace's card and the directions it kept, the journeys' rail and curves, and a card on a light stage
   */
   --color-telehealth: #0f6e6e;
   --color-telehealth-glow: #3f9e96aa;
   --color-telehealth-label: #c8e6e3;
   --color-telehealth-tint: #e2f0ef;
+  --color-telehealth-line: #b9d9d6;
   --shadow-telehealth: 0 30px 70px #032b2b66;
+  --shadow-telehealth-card: 0 20px 48px #032b2b1f;
 
   /*
     Safari Spirits (portfolio-pages.pen → Safari Spirits Idea 01 · The Itinerary, with Idea 05's story): the off-white

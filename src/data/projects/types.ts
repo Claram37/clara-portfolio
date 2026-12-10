@@ -319,6 +319,18 @@ export interface Direction {
   screens: Shot[];
 }
 
+// A phone screen, with what it shows under it
+export interface TelehealthScreen extends Shot {
+  title?: string;
+  caption?: string;
+}
+
+// A step both patients take: Grace's screen, then David's
+export interface JourneyStep {
+  name: string;
+  screens: [TelehealthScreen, TelehealthScreen];
+}
+
 // The gallery: Dproz's social posts, each a deck of cards on a table
 export interface GallerySlide extends Shot {
   card: string; // 640px wide, for the deck and the dealt cards

@@ -23,11 +23,58 @@ import stepOneScreen from "@/assets/telehealth/explorations/concept-c-step-1.png
 import stepTwoScreen from "@/assets/telehealth/explorations/concept-c-step-2.png";
 import joinNowScreen from "@/assets/telehealth/explorations/concept-d-join-now.png";
 import checkDevicesScreen from "@/assets/telehealth/explorations/wire-4b-check-before-joining.png";
+import bookAgainPhone from "@/assets/telehealth/book-again-rodger-phone.png";
+import cantTalkPhone from "@/assets/telehealth/cant-talk-now-phone.png";
+import carterTimesPhone from "@/assets/telehealth/choose-time-carter-phone.png";
+import rodgerTimesPhone from "@/assets/telehealth/choose-time-rodger-phone.png";
+import doctorCardZoom from "@/assets/telehealth/doctor-card-zoom.png";
+import doctorListPhone from "@/assets/telehealth/doctor-listing-phone.png";
+import helperDoctorsPhone from "@/assets/telehealth/helper-available-doctors-phone.png";
+import helperConfirmPhone from "@/assets/telehealth/helper-confirm-phone.png";
+import helperStartPhone from "@/assets/telehealth/helper-start-phone.png";
+import helperSpecialistPhone from "@/assets/telehealth/helper-which-specialist-phone.png";
+import unreachedPhone from "@/assets/telehealth/home-couldnt-reach-you-phone.png";
+import firstHomePhone from "@/assets/telehealth/home-first-time-phone.png";
+import returningHomePhone from "@/assets/telehealth/home-returning-phone.png";
+import incomingCallPhone from "@/assets/telehealth/incoming-video-call-phone.png";
+import missedCallPhone from "@/assets/telehealth/missed-phone-call-phone.png";
+import notesReadyPhone from "@/assets/telehealth/notes-ready-lock-screen-phone.png";
+import reminderPhone from "@/assets/telehealth/reminder-lock-screen-phone.png";
+import videoCallPhone from "@/assets/telehealth/video-call-phone.jpg";
+import summaryPhone from "@/assets/telehealth/visit-summary-phone.png";
+import remindersSetPhone from "@/assets/telehealth/visit-summary-reminders-set-phone.png";
+import phoneYouPhone from "@/assets/telehealth/well-phone-you-phone.png";
+import CardZoom from "@/components/telehealth/CardZoom";
 import Directions from "@/components/telehealth/Directions";
+import Journeys from "@/components/telehealth/Journeys";
 import Links from "@/components/telehealth/Links";
+import Meet from "@/components/telehealth/Meet";
 import Patients from "@/components/telehealth/Patients";
+import Screens from "@/components/telehealth/Screens";
 import telehealth from "@/data/projects/telehealth";
-import type { TelehealthCaseStudy } from "@/data/projects/types";
+import type { Patient, TelehealthCaseStudy } from "@/data/projects/types";
+
+// On their cards, and at the head of their journeys
+const patients: Patient[] = [
+  {
+    name: "Grace, 68",
+    tag: "First visit",
+    card: "bg-telehealth-tint",
+    about:
+      "Retired teacher in Nairobi. Uses WhatsApp, calls and the internet on her Android phone.",
+    text: "She has never had a virtual consultation and usually visits a clinic. She needs to know she's chosen a genuine doctor and booked the right appointment.",
+    goal: "Complete her first consultation on her own, confident in her doctor and the instructions she gets.",
+  },
+  {
+    name: "David, 72",
+    tag: "Returning",
+    card: "bg-surface",
+    about:
+      "Retired accountant. Makes calls, uses WhatsApp and joins video calls on his Android phone.",
+    text: "He has already seen a general practitioner on the service, and prefers booking with a doctor he knows, without searching again.",
+    goal: "Rebook a familiar doctor quickly, and manage his follow-ups without unnecessary steps.",
+  },
+];
 
 const telehealthCaseStudy: TelehealthCaseStudy = {
   project: telehealth,
@@ -213,30 +260,7 @@ const telehealthCaseStudy: TelehealthCaseStudy = {
       body: [
         "Both are independent, use their phones every day and may sometimes ask family for help. What sets them apart is whether they've used the service before.",
       ],
-      content: (
-        <Patients
-          patients={[
-            {
-              name: "Grace, 68",
-              tag: "First visit",
-              card: "bg-telehealth-tint",
-              about:
-                "Retired teacher in Nairobi. Uses WhatsApp, calls and the internet on her Android phone.",
-              text: "She has never had a virtual consultation and usually visits a clinic. She needs to know she's chosen a genuine doctor and booked the right appointment.",
-              goal: "Complete her first consultation on her own, confident in her doctor and the instructions she gets.",
-            },
-            {
-              name: "David, 72",
-              tag: "Returning",
-              card: "bg-surface",
-              about:
-                "Retired accountant. Makes calls, uses WhatsApp and joins video calls on his Android phone.",
-              text: "He has already seen a general practitioner on the service, and prefers booking with a doctor he knows, without searching again.",
-              goal: "Rebook a familiar doctor quickly, and manage his follow-ups without unnecessary steps.",
-            },
-          ]}
-        />
-      ),
+      content: <Patients patients={patients} />,
     },
     {
       id: "directions",
@@ -326,6 +350,63 @@ const telehealthCaseStudy: TelehealthCaseStudy = {
       body: [
         "The homepage changes with the patient's history. First-time patients see a prominent Find a doctor and the specialisations. Returning patients see their upcoming appointment and the doctors they've seen, ready to book again.",
       ],
+      content: (
+        <Journeys
+          patients={patients}
+          steps={[
+            {
+              name: "Home",
+              screens: [
+                {
+                  src: firstHomePhone,
+                  alt: "A first-time home screen: Your health, made simpler, with Find a doctor, the specialties, and Need help booking? Tap here and I'll guide you.",
+                  caption:
+                    "Find a doctor and the specialisations come first, with the helper one tap away.",
+                },
+                {
+                  src: returningHomePhone,
+                  alt: "A returning patient's home screen: Your Doctors, with Dr. Bruno Rodger's follow-up due this week, and Book again under each doctor.",
+                  caption:
+                    "The doctors he's seen come first, with a follow-up due and Book again.",
+                },
+              ],
+            },
+            {
+              name: "Doctor",
+              screens: [
+                {
+                  src: doctorListPhone,
+                  alt: "Find Doctors: cards for Dr. Jennifer Carter and Dr. Bruno Rodger, each with their specialty, languages, experience, next free time, fee, View profile and Book now.",
+                  caption:
+                    "She browses doctors, with what she needs to book on each card.",
+                },
+                {
+                  src: bookAgainPhone,
+                  alt: "Book again with Dr. Bruno Rodger: the follow-up is due this week, and the same time as the last visit, Wednesday 2 December at 9:00 AM, is one tap away, with Choose another time below.",
+                  caption: "Book again offers the same time as his last visit.",
+                },
+              ],
+            },
+            {
+              name: "Time",
+              screens: [
+                {
+                  src: carterTimesPhone,
+                  alt: "Choose a time with Dr. Jennifer Carter: December's dates as cards, with today selected, and afternoon and evening times.",
+                  caption:
+                    "Dates as cards, and times grouped by part of the day.",
+                },
+                {
+                  src: rodgerTimesPhone,
+                  alt: "Choose a time with Dr. Bruno Rodger: he has no times left today, so Wednesday 2 December opens, with morning and afternoon times.",
+                  caption:
+                    "If his doctor is full today, it opens on the next day with free times.",
+                },
+              ],
+            },
+          ]}
+        />
+      ),
       columns: {
         items: [
           {
@@ -351,6 +432,18 @@ const telehealthCaseStudy: TelehealthCaseStudy = {
       body: [
         "Each card shows the doctor's photo and name, a verified badge, their specialisation, years of experience, languages, fee and next free time, with a prominent Book now.",
       ],
+      content: (
+        <CardZoom
+          phone={{
+            src: doctorListPhone,
+            alt: "The Find Doctors list, a card for each doctor.",
+          }}
+          card={{
+            src: doctorCardZoom,
+            alt: "Dr. Jennifer Carter's card, close up: verified, cardiologist, speaks English and Swahili, 12 years' experience, available today at 4:00 PM, KES 1,000 per session, with View profile and Book now.",
+          }}
+        />
+      ),
       columns: {
         items: [
           {
@@ -377,6 +470,36 @@ const telehealthCaseStudy: TelehealthCaseStudy = {
         "Browsing doctors is the main way in. A booking helper is there for any patient who's unsure whom to see, or wants to book without scrolling the whole directory.",
         "It asks one question at a time, and patients answer by tapping a reply, so they never have to type, speak or listen.",
       ],
+      content: (
+        <Screens
+          screens={[
+            {
+              src: helperStartPhone,
+              alt: "The booking helper's first message to Grace: it guides one step at a time, it's automated, and she can talk to a person whenever she likes. Replies: Book a new appointment, Find a doctor and Talk to a person.",
+              title: "Hello",
+              caption: "It says it's automated, and that a person is one tap away.",
+            },
+            {
+              src: helperSpecialistPhone,
+              alt: "The helper asks which kind of specialist Grace would like to see. Replies: Heart (Cardiologist), Bones and joints (Orthopedist), Eyes (Optician), Ear, nose and throat (ENT), and Brain and nerves (Neurologist).",
+              title: "Plain words",
+              caption: "Replies name the body part first, like Heart (Cardiologist).",
+            },
+            {
+              src: helperDoctorsPhone,
+              alt: "Three cardiologists free this week, Dr. Jennifer Carter, Dr. Amina Hassan and Dr. Peter Kamau, each with a time, a fee and Book, and a reply to change the day.",
+              title: "Who's free",
+              caption: "Doctors free this week, each with their own Book.",
+            },
+            {
+              src: helperConfirmPhone,
+              alt: "The helper shows the booking with Dr. Jennifer Carter on Thursday 3 December, 10:30 to 11:00 AM, a video call for KES 1,000. Nothing is booked until Grace taps Yes, book it, or Go back a step.",
+              title: "Check, then book",
+              caption: "Nothing is booked until she taps Yes, book it.",
+            },
+          ]}
+        />
+      ),
       columns: {
         items: [
           {
@@ -403,6 +526,31 @@ const telehealthCaseStudy: TelehealthCaseStudy = {
         "The doctor calls the patient through the app. The call rings like any other and shows the doctor's name, photo and specialisation, and the patient answers with video or voice only.",
         "Reminders before the appointment say who will call, and when.",
       ],
+      content: (
+        <Meet
+          patients={patients}
+          screens={[
+            {
+              src: reminderPhone,
+              alt: "The lock screen at 10:25: Dr. Jennifer Carter will call you in 5 minutes. Keep your phone nearby with the sound on. When it rings, just answer. Below, a text message with the number she'll phone from if video doesn't work.",
+              title: "5 minutes before",
+              caption: "A reminder says who will call, and to keep the sound on.",
+            },
+            {
+              src: incomingCallPhone,
+              alt: "A video call from Dr. Jennifer Carter, cardiologist, for the 10:30 AM appointment, with Answer, Answer with voice only and Can't talk now.",
+              title: "At 10:30",
+              caption: "It rings like any other call, and she answers with video or voice only.",
+            },
+            {
+              src: videoCallPhone,
+              alt: "The video call with Dr. Jennifer Carter, with a good connection, and Mute, Voice only and End call.",
+              title: "In the call",
+              caption: "The connection shows, with Voice only if the video struggles.",
+            },
+          ]}
+        />
+      ),
       columns: {
         items: [
           {
@@ -428,6 +576,36 @@ const telehealthCaseStudy: TelehealthCaseStudy = {
       body: [
         "If the call doesn't connect, the appointment isn't lost: every way it can fail leads back to the consultation.",
       ],
+      content: (
+        <Screens
+          screens={[
+            {
+              src: cantTalkPhone,
+              alt: "Can't talk right now? over the incoming call. The appointment stays booked, with Call me again in 5 minutes, Phone me instead with an ordinary call, and Choose another time with Dr. Jennifer Carter.",
+              title: "Can't talk now",
+              caption: "A call back in 5 minutes, an ordinary phone call, or another time.",
+            },
+            {
+              src: missedCallPhone,
+              alt: "An ordinary incoming phone call from Dr. Jennifer Carter's mobile number.",
+              title: "Missed twice",
+              caption: "The doctor phones the patient's normal number, which needs no internet.",
+            },
+            {
+              src: phoneYouPhone,
+              alt: "Dr. Carter will phone you in a minute: an ordinary phone call that doesn't need the internet, to 0712 000 000, showing as Dr. Jennifer Carter. The notes will still arrive in the app.",
+              title: "The internet drops",
+              caption: "The doctor phones that number too, and the notes still arrive.",
+            },
+            {
+              src: unreachedPhone,
+              alt: "Grace's home screen: We couldn't reach you. Dr. Carter called twice and phoned once, and the appointment hasn't been lost. Her next free times are today at 4:00 PM and tomorrow at 9:00 AM.",
+              title: "Still no answer",
+              caption: "The home screen offers the doctor's next free times.",
+            },
+          ]}
+        />
+      ),
     },
     {
       id: "afterwards",
@@ -438,6 +616,31 @@ const telehealthCaseStudy: TelehealthCaseStudy = {
         "After the call, the doctor's notes arrive as a summary in plain language: recommendations, prescriptions where needed, and follow-up instructions.",
         "Patients set every reminder in one tap, for their medication and for booking the follow-up, so nothing depends on their memory.",
       ],
+      content: (
+        <Screens
+          stage="bg-surface"
+          screens={[
+            {
+              src: notesReadyPhone,
+              alt: "The lock screen at 11:30: Notes from Dr. Jennifer Carter are ready. Read what she said and set your reminders with one tap.",
+              title: "Notes ready",
+              caption: "A notification says the doctor's notes have arrived.",
+            },
+            {
+              src: summaryPhone,
+              alt: "The visit summary: what Dr. Carter said about blood pressure, a new medicine and walking, then three reminders, with Set all 3 reminders.",
+              title: "What the doctor said",
+              caption: "Short, plain points, then the reminders to set.",
+            },
+            {
+              src: remindersSetPhone,
+              alt: "The same summary with each reminder marked Set: Done. We'll remind you on this phone and by SMS.",
+              title: "Reminders set",
+              caption: "One tap sets them all, on the phone and by SMS.",
+            },
+          ]}
+        />
+      ),
       columns: {
         items: [
           {
