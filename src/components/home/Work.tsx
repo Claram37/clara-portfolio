@@ -19,15 +19,15 @@ const Work = () => {
     >
       <div className="mx-auto max-w-content">
         <SectionHead id={headingId} title="My best work">
-          Three real products: the problem, the decisions behind each design,
-          and what changed.
+          Four projects: the problem, the decisions behind each design, and
+          what changed.
         </SectionHead>
         <Tabs
           value={active}
           onValueChange={(value) => setActive(value)}
           className="group/tabs mt-12"
         >
-          <TabsList className="grid gap-3 md:grid-cols-3">
+          <TabsList className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
             {projects.map((project, index) => (
               <ProjectTab
                 key={project.name}
